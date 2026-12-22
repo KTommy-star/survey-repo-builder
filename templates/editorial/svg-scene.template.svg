@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="tplSceneTitle tplSceneDesc">
+  <title id="tplSceneTitle">Editorial scene scaffold: a manuscript becomes a project page</title>
+  <desc id="tplSceneDesc">A cream manuscript sheet with a chart, a coral stitched thread, and a browser card with a seal. A transparent-background editorial illustration scaffold, not experimental data.</desc>
+
+  <!--
+    Survey Repo Builder v2.9.2 · static editorial scene scaffold
+    - Transparent canvas is mandatory: alpha 0 at all four corners/edges, no full-canvas background rect; inset cards/panels with transparent margins. 1200 x 340, safe margin 40.
+    - Replace geometry with your paper's own motif (if choosing a new visual direction, tier V2, shortlist three candidates from references/style-library.md first).
+    - Keep zero live text nodes and zero font attributes in delivered files: convert display type to paths or leave text in Markdown.
+    - Deliver a second file scene-dark.svg with the same geometry and the dark tokens from editorial-tokens.template.json.
+    - Light palette used below: paper #FFFCF4, ink #172444, coral #F09B82, olive #3F8068, saffron #E9AD4F, periwinkle #AFC2E2, butter #F6DFA2.
+  -->
+
+  <!-- broken ground strokes, never a filled plate -->
+  <g fill="none" stroke="#172444" stroke-width="2.2" stroke-linecap="round" opacity=".28">
+    <path d="M36 300 C 96 296 150 303 204 299"/>
+    <path d="M300 302 C 430 298 560 304 690 300"/>
+    <path d="M840 300 C 920 296 1010 303 1162 299"/>
+  </g>
+
+  <!-- editorial sparkles (decorative) -->
+  <g fill="#E9AD4F">
+    <path d="M276 74 Q 278 88 292 90 Q 278 92 276 106 Q 274 92 260 90 Q 274 88 276 74 Z"/>
+    <path d="M1100 78 Q 1102 88 1112 90 Q 1102 92 1100 102 Q 1098 92 1088 90 Q 1098 88 1100 78 Z" fill="#F09B82"/>
+  </g>
+  <g fill="none" stroke="#3F8068" stroke-width="2.4" stroke-linecap="round">
+    <path d="M1030 148 L1042 148 M1036 142 L1036 154"/>
+  </g>
+
+  <!-- manuscript sheet -->
+  <g transform="translate(96 74) rotate(-3 100 110)">
+    <rect x="10" y="10" width="196" height="232" rx="14" fill="#AFC2E2" stroke="#172444" stroke-width="3"/>
+    <rect x="0" y="0" width="196" height="232" rx="14" fill="#FFFCF4" stroke="#172444" stroke-width="3.2"/>
+    <path d="M162 0 L196 34 L162 34 Z" fill="#F6DFA2" stroke="#172444" stroke-width="2.4" stroke-linejoin="round"/>
+    <rect x="24" y="28" width="44" height="6" rx="3" fill="#9E6525"/>
+    <rect x="24" y="46" width="108" height="13" rx="5" fill="#172444"/>
+    <rect x="24" y="68" width="76" height="11" rx="5" fill="#172444"/>
+    <path d="M24 98 L160 98 M24 108 L140 108 M24 118 L154 118" fill="none" stroke="#172444" stroke-width="2.2" stroke-linecap="round" opacity=".4"/>
+    <rect x="24" y="136" width="116" height="52" rx="8" fill="#F6DFA2" stroke="#172444" stroke-width="2.2"/>
+    <path d="M36 176 L54 162 L70 168 L88 150 L104 160 L126 146" fill="none" stroke="#9E6525" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="88" cy="150" r="4" fill="#FFFCF4" stroke="#172444" stroke-width="2"/>
+    <path d="M24 204 L116 204 M24 214 L90 214" fill="none" stroke="#172444" stroke-width="2.2" stroke-linecap="round" opacity=".4"/>
+  </g>
+
+  <!-- stitched thread: one continuous motion line -->
+  <path d="M300 250 C 372 232 420 270 492 246 C 548 228 568 192 632 198 C 700 204 742 240 800 224"
+        fill="none" stroke="#F09B82" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M330 246 C 400 236 440 262 500 246 C 552 232 574 200 630 204 C 690 210 730 238 790 226"
+        fill="none" stroke="#FFFCF4" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 11" opacity=".9"/>
+
+  <!-- small bookmark tag on the thread -->
+  <g transform="translate(520 186) rotate(-7)">
+    <rect x="-22" y="-30" width="44" height="60" rx="9" fill="#F6DFA2" stroke="#172444" stroke-width="2.8"/>
+    <circle cx="0" cy="-19" r="4.6" fill="#FFFCF4" stroke="#172444" stroke-width="2"/>
+    <path d="M-8 -2 L8 -2 M-8 8 L4 8" fill="none" stroke="#172444" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- browser card (output) -->
+  <g transform="translate(836 66) rotate(3 112 108)">
+    <rect x="10" y="11" width="226" height="214" rx="19" fill="#AFC2E2" stroke="#172444" stroke-width="2.8"/>
+    <rect x="0" y="0" width="226" height="214" rx="19" fill="#FFFCF4" stroke="#172444" stroke-width="3.2"/>
+    <path d="M19 0 L207 0 C 217 0 226 9 226 19 L226 36 L0 36 L0 19 C 0 9 9 0 19 0 Z" fill="#F6DFA2" stroke="#172444" stroke-width="2.8"/>
+    <circle cx="20" cy="18" r="4.8" fill="#F09B82" stroke="#172444" stroke-width="2"/>
+    <circle cx="35" cy="18" r="4.8" fill="#E9AD4F" stroke="#172444" stroke-width="2"/>
+    <circle cx="50" cy="18" r="4.8" fill="#3F8068" stroke="#172444" stroke-width="2"/>
+    <rect x="74" y="11" width="126" height="15" rx="7.5" fill="#FFFCF4" stroke="#172444" stroke-width="1.8"/>
+    <clipPath id="tplSceneHeroClip"><rect x="16" y="50" width="194" height="76" rx="10"/></clipPath>
+    <rect x="16" y="50" width="194" height="76" rx="10" fill="#F6DFA2"/>
+    <g clip-path="url(#tplSceneHeroClip)">
+      <circle cx="166" cy="76" r="14" fill="#F09B82" stroke="#172444" stroke-width="2.2"/>
+      <path d="M4 126 C 34 96 62 96 90 112 C 108 94 134 96 156 114 C 174 100 196 104 224 126 L224 132 L4 132 Z" fill="#3F8068" stroke="#172444" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+    <rect x="16" y="50" width="194" height="76" rx="10" fill="none" stroke="#172444" stroke-width="3"/>
+    <rect x="16" y="140" width="96" height="9" rx="4.5" fill="#172444"/>
+    <path d="M16 162 L132 162 M16 172 L112 172" fill="none" stroke="#172444" stroke-width="2.4" stroke-linecap="round" opacity=".42"/>
+    <rect x="16" y="184" width="84" height="20" rx="10" fill="#3F8068" stroke="#172444" stroke-width="2.2"/>
+    <path d="M42 194 L62 194 M55 188 L62 194 L55 200" fill="none" stroke="#FFFCF4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- seal of approval -->
+  <g transform="translate(1044 236) rotate(8)">
+    <circle cx="0" cy="0" r="25" fill="#3F8068" stroke="#172444" stroke-width="3.2"/>
+    <circle cx="0" cy="0" r="17" fill="none" stroke="#172444" stroke-width="1.8" opacity=".4"/>
+    <path d="M-9 0 L-3 7 L10 -7" fill="none" stroke="#FFF8E8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- envelope / finish mark -->
+  <g transform="translate(356 248) rotate(-8)">
+    <rect x="0" y="0" width="56" height="36" rx="9" fill="#FFFCF4" stroke="#172444" stroke-width="2.8"/>
+    <path d="M6 8 L28 23 L50 8" fill="none" stroke="#172444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

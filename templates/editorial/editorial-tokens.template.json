@@ -1,0 +1,83 @@
+{
+  "schema": "survey-repo-builder/editorial-tokens/v2.9",
+  "meta": {
+    "name": "editorial starter tokens",
+    "version": "2.9",
+    "note": "Semantic tokens for one paper's README + site. If choosing a new visual direction (V2), shortlist three candidates from references/style-library.md via the family table + selection matrix, then pick 1 Primary + 1 Contrast; if keeping an existing or user-specified direction (V1), replace these values directly. Never apply these to evidence figures (L0)."
+  },
+  "color": {
+    "light": {
+      "page": "#FFFFFF",
+      "paper": "#FFF8E8",
+      "paper-raised": "#FFFCF4",
+      "ink": "#172444",
+      "detail": "#172444",
+      "muted": "#5A6378",
+      "line": "#D8D2C4",
+      "accent-a": "#F09B82",
+      "accent-b": "#3F8068",
+      "accent-c": "#E9AD4F",
+      "accent-d": "#AFC2E2",
+      "evidence-card": "#FFFDF8"
+    },
+    "dark": {
+      "page": "#0D1117",
+      "paper": "#121B2D",
+      "paper-raised": "#1A2740",
+      "ink": "#F3E6CE",
+      "detail": "#172444",
+      "muted": "#B8B0A1",
+      "line": "#34425C",
+      "accent-a": "#F39C83",
+      "accent-b": "#79C2A5",
+      "accent-c": "#F2BD62",
+      "accent-d": "#9DB4E0",
+      "evidence-card": "#FFFDF8"
+    }
+  },
+  "typography": {
+    "display": "Fraunces, Georgia, 'Times New Roman', serif",
+    "text": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "scale": {
+      "display-xl": "clamp(2.5rem, 6vw, 4.75rem)",
+      "display-lg": "clamp(2rem, 4.4vw, 3.25rem)",
+      "h2": "clamp(1.5rem, 2.6vw, 2rem)",
+      "body": "1.0625rem",
+      "small": "0.875rem",
+      "label": "0.8125rem"
+    },
+    "lineHeight": { "display": 1.04, "heading": 1.18, "body": 1.65 },
+    "measure": "68ch"
+  },
+  "shape": {
+    "stroke-outline": 3.2,
+    "stroke-inner": 2.0,
+    "radius-sm": 8,
+    "radius-md": 16,
+    "radius-lg": 24,
+    "radius-hero": 34,
+    "spacing": [4, 8, 12, 16, 24, 32, 48, 64, 96]
+  },
+  "layout": {
+    "readmeMaxWidthPx": 880,
+    "siteTextMaxWidthPx": 720,
+    "siteWideMaxWidthPx": 1120,
+    "breakpointsPx": { "sm": 600, "md": 900, "lg": 1200 }
+  },
+  "motion": {
+    "draw": { "durationMs": 1400, "easing": "cubic-bezier(.2,.7,.2,1)", "iterations": 1 },
+    "float": { "durationMs": 5600, "distancePx": 5, "iterations": "infinite", "direction": "alternate" },
+    "reveal": { "durationMs": 420, "distancePx": 8, "staggerMs": 60 },
+    "sway": { "durationMs": 5000, "degrees": 1.5, "iterations": "infinite", "direction": "alternate" },
+    "blink": { "durationMs": 1100, "easing": "steps(2, start)" },
+    "reducedMotion": "disable all decorative animation; show end state"
+  },
+  "budgets": {
+    "heroSvgKB": 160,
+    "sceneSvgKB": 45,
+    "totalEditorialKB": 500,
+    "animatedInlineSvgKB": 40,
+    "maxMovingFocalPerViewport": 1
+  }
+}

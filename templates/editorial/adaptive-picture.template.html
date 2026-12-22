@@ -1,0 +1,38 @@
+<!--
+  Survey Repo Builder v2.9 · adaptive picture snippets
+  Copy only what you need. Relative paths work on GitHub when assets/ sits next to README.md.
+  Rule: <picture> is for editorial SVG (L1/L2). Paper figures (L0) stay untouched and never need a dark variant.
+-->
+
+<!-- 1) Editorial illustration in README: one hero, light/dark pair, transparent scenes -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/scene-dark.svg">
+    <img src="assets/editorial/scene.svg" alt="Describe the scene and its meaning; mark it as an editorial illustration when helpful." width="100%">
+  </picture>
+</div>
+
+<!-- 2) Evidence figure in README: unchanged export, descriptive alt, original caption -->
+<p align="center">
+  <img src="assets/figures/fig01-overview.webp" alt="Figure 1: overview of the method pipeline; inputs, three stages and outputs are labelled." width="100%">
+</p>
+<p align="center"><sub><b>Figure 1.</b> Caption from the manuscript, kept verbatim. <a href="assets/figures/fig01-overview.png">Open full resolution</a></sub></p>
+
+<!-- 3) Evidence figure on the site: light paper card in dark mode, never inverted -->
+<figure class="evidence-figure">
+  <picture>
+    <!-- Evidence images do NOT get a dark re-coloured variant; the paper card provides the light surface. -->
+    <img src="assets/figures/fig02-results.webp" alt="Figure 2: per-condition results; our method is shown in teal and the baseline in grey." width="1200" height="675" loading="lazy" decoding="async">
+  </picture>
+  <figcaption><b>Figure 2.</b> Caption from the manuscript. <a href="assets/figures/fig02-results.png">Full resolution</a></figcaption>
+</figure>
+
+<!-- 4) Editorial SVG on the site: inline when it needs CSS variables, theme control or motion -->
+<figure class="editorial-figure">
+  <!-- Paste the inline SVG here, or load the static pair: -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/scene-dark.svg">
+    <img src="assets/editorial/scene.svg" alt="Editorial illustration (non-evidence)." width="1200" height="340" loading="lazy" decoding="async">
+  </picture>
+  <figcaption class="editorial-caption">编辑层插画，仅作导览与氛围，不是实验数据。</figcaption>
+</figure>

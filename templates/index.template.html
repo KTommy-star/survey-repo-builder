@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__ONE_LINER__">
+<link rel="canonical" href="__WEBSITE__">
+<meta name="theme-color" content="#f7f5f0">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__ONE_LINER__">
+<meta property="og:url" content="__WEBSITE__">
+<meta property="og:image" content="__WEBSITE__assets/teaser/social-preview-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__TAGLINE__">
+<meta name="twitter:image" content="__WEBSITE__assets/teaser/social-preview-1280x640.png">
+
+<!-- Highwire Press: Google Scholar metadata (replace after acceptance) -->
+<meta name="citation_title" content="__FULL_TITLE__">
+<meta name="citation_author" content="__AUTHORS__">
+<meta name="citation_publication_date" content="__YEAR__">
+<meta name="citation_pdf_url" content="__WEBSITE__docs/manuscript.pdf">
+<meta name="citation_abstract_html_url" content="__WEBSITE__">
+<meta name="citation_keywords" content="__KEYWORDS__">
+
+<style>
+:root{
+  --bg:#f7f5f0; --panel:#ffffff; --ink:#14181f; --muted:#5b6472; --line:#e3ded4;
+  --indigo:#1f3a8a; --accent-1:#2f7a63; --accent-2:#b07a2a; --accent-3:#9a4f45;
+  --radius:14px; --wrap:1040px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1219; --panel:#161c26; --ink:#e8edf5; --muted:#9aa6b8; --line:#26303f;
+         --indigo:#8ea8ff; --accent-1:#5fd0c2; --accent-2:#f0b45a; --accent-3:#f19a86; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto;white-space:nowrap}
+nav.top .brand{font-weight:700;color:var(--ink);text-decoration:none}
+nav.top a{padding:6px 4px;color:var(--muted);text-decoration:none;font-size:14px}
+nav.top a:hover{color:var(--ink)}
+header.hero{padding:64px 0 28px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent-2);background:color-mix(in srgb,var(--accent-2) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent-2) 35%,transparent);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;letter-spacing:-.02em;margin:18px auto 12px;max-width:900px}
+.tagline{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:760px;margin:0 auto}
+.byline{margin-top:14px;font-size:14px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0e1219} }
+.hero-art{margin:30px auto 10px;max-width:980px;border-radius:calc(var(--radius) + 6px);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.hero-art img,.hero-art svg{display:block;width:100%;height:auto}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:22px auto 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 10px}
+.metric b{display:block;font-size:30px;letter-spacing:-.02em}
+.metric span{font-size:13px;color:var(--muted)}
+section{padding:52px 0 8px;scroll-margin-top:70px}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin:0 0 6px}
+.lede{color:var(--muted);max-width:780px;margin:0 0 22px}
+.note{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--accent-2);background:var(--panel);padding:12px 14px;border-radius:10px;font-size:14px;color:var(--muted);margin-top:18px}
+.grid{display:grid;gap:16px}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:820px){ .cols-3,.cols-2{grid-template-columns:1fr} .metrics{grid-template-columns:repeat(3,1fr)} }
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.pill.p1{color:var(--accent-1);background:color-mix(in srgb,var(--accent-1) 14%,transparent)}
+.pill.p2{color:var(--accent-2);background:color-mix(in srgb,var(--accent-2) 16%,transparent)}
+.pill.p3{color:var(--accent-3);background:color-mix(in srgb,var(--accent-3) 16%,transparent)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-size:12px;letter-spacing:.03em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+.chip{display:inline-block;font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:5px 7px;margin:2px 3px 2px 0;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--indigo);color:var(--indigo)}
+.chip:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+pre{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy{position:absolute;top:10px;right:10px;font:600 12px system-ui;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+ul.clean{padding-left:20px;margin:0;color:var(--muted)}
+ul.clean li{margin:6px 0}
+dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:rgba(10,14,20,.5)}
+dialog h4{margin:0 0 6px;font-size:18px}
+dialog .meta{font-size:13px;color:var(--muted);margin:10px 0 0}
+dialog .close{position:absolute;top:10px;right:12px;border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">__TITLE__</a>
+    <a href="#framework">Framework</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#designs">Designs</a>
+    <a href="#unresolved">Open</a>
+    <a href="#cite">Cite</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">__STATUS__</span>
+    <h1>__TITLE__</h1>
+    <p class="tagline">__TAGLINE__</p>
+    <p class="byline">__AUTHORS__ · __YEAR__</p>
+    <div class="actions">
+      <a class="btn primary" href="docs/manuscript.pdf">Paper (PDF)</a>
+      <a class="btn" href="#evidence">Evidence matrix</a>
+      <a class="btn" href="data/evidence-matrix.json">Evidence data</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+
+    <!-- Teaser: insert <img src="assets/teaser/teaser.svg" alt="one sentence describing the teaser"> inside <div class="hero-art"> once the real teaser exists. -->
+
+    <div class="metrics" aria-label="Key numbers">
+      <div class="metric"><b>__N1__</b><span>__UNIT1__</span></div>
+      <div class="metric"><b>__N2__</b><span>__UNIT2__</span></div>
+      <div class="metric"><b>__N3__</b><span>__UNIT3__</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="tldr">
+  <h2>TL;DR</h2>
+  <p class="lede">__ONE_LINER__</p>
+  <div class="note"><span>i</span><span><b>Evidence status.</b> __HONESTY_STATEMENT__</span></div>
+</section>
+
+<section id="framework">
+  <h2>Framework</h2>
+  <p class="lede">Replace the three cards with the manuscript's own top-level concepts; keep one sentence per card.</p>
+  <div class="grid cols-3">
+    <article class="card"><span class="pill p1">__P1__</span><h3>__P1_HEAD__</h3><p>__P1_DEF__</p></article>
+    <article class="card"><span class="pill p2">__P2__</span><h3>__P2_HEAD__</h3><p>__P2_DEF__</p></article>
+    <article class="card"><span class="pill p3">__P3__</span><h3>__P3_HEAD__</h3><p>__P3_DEF__</p></article>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>Evidence matrix <span style="font-size:14px;font-weight:500;color:var(--muted)">(generated from <code>data/evidence-matrix.json</code>)</span></h2>
+  <p class="lede">Rows are the included items; columns record the dimensions defined in your data dictionary. Click a code to see the witness passage and its locator.</p>
+  <div class="table-wrap">
+    <table id="matrix-table" aria-label="Evidence matrix">
+      <thead><tr id="matrix-head"></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="note"><span>i</span><span>Click a code to read the witness sentence and its locator; deep links follow <code>#cell-&lt;key&gt;-&lt;col&gt;-&lt;CODE&gt;</code>. A dash means no located witness for that cell. Replace this note with the manuscript's table legend.</span></div>
+</section>
+
+<section id="designs">
+  <h2>Designs / implications</h2>
+  <p class="lede">Summarize the actionable comparisons or design recommendations from the manuscript. Keep each card to one idea.</p>
+  <div class="grid cols-2">
+    <article class="card"><h3>Design 1</h3><p>Problem → comparison → estimand → what remains unidentified.</p></article>
+    <article class="card"><h3>Design 2</h3><p>Problem → comparison → estimand → what remains unidentified.</p></article>
+    <article class="card"><h3>Design 3</h3><p>Problem → comparison → estimand → what remains unidentified.</p></article>
+    <article class="card"><h3>Design 4</h3><p>Problem → comparison → estimand → what remains unidentified.</p></article>
+  </div>
+</section>
+
+<section id="unresolved">
+  <h2>What remains unresolved</h2>
+  <ul class="clean">
+    <li>__OPEN_1__</li>
+    <li>__OPEN_2__</li>
+    <li>__OPEN_3__</li>
+  </ul>
+</section>
+
+<section id="catalog">
+  <h2>Catalog</h2>
+  <details>
+    <summary>Expand the catalog (generated)</summary>
+    <p style="color:var(--muted);font-size:14px">Replace with a generated table from <code>site/data/reports.json</code>: item, venue/status, family, links.</p>
+  </details>
+</section>
+
+<section id="cite">
+  <h2>Citation</h2>
+  <pre id="bibtex"><button class="copy" type="button" data-copy="#bibtex">Copy</button>@misc{__CITEKEY__,
+  title  = {__FULL_TITLE__},
+  author = {__AUTHORS__},
+  year   = {__YEAR__},
+  note   = {__STATUS__}
+}</pre>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© __YEAR__ __AUTHORS__ · Code MIT · Text CC BY 4.0</span>
+    <span><a href="__REPO_URL__">GitHub</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<dialog id="cell-dialog" aria-labelledby="dlg-title">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h4 id="dlg-title">Cell</h4>
+  <p id="dlg-desc" style="margin:0"></p>
+  <p class="meta" id="dlg-meta"></p>
+</dialog>
+
+<script>
+// Demo matrix data — replace with build-time injection (bind_site_data.py) in production.
+const DEMO = {
+  columns: ["dim1","dim2","dim3","dim4","dim5","dim6","dim7"],
+  reports: [
+    { key:"alpha2026", name:"Alpha GM", cells:{ dim1:[{code:"A",label:"Dim 1.",desc:"Example witness for the first dimension.",locator:"App. B Alg. 1",mech:"demo"}], dim3:[{code:"B",label:"Dim 3.",desc:"Example witness for the third dimension.",locator:"App. B Alg. 1",mech:"demo"}] } },
+    { key:"beta2026", name:"Beta Agent", cells:{} }
+  ]
+};
+const tbody = document.querySelector('#matrix-table tbody');
+const thead = document.getElementById('matrix-head');
+const dlg = document.getElementById('cell-dialog');
+const byKey = Object.fromEntries(DEMO.reports.map(r => [r.key, r]));
+document.querySelectorAll('#matrix-table thead th').forEach(th => th.remove());
+const th0 = document.createElement('th'); th0.scope = 'col'; th0.textContent = 'Item'; thead.appendChild(th0);
+DEMO.columns.forEach(col => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = col; thead.appendChild(th); });
+
+function openCell(key, col, code){
+  const entry = (byKey[key]?.cells?.[col] || []).find(c => c.code === code);
+  const report = byKey[key]?.name || key;
+  document.getElementById('dlg-title').textContent = `${report} · ${col} · ${code}`;
+  document.getElementById('dlg-desc').textContent = entry ? `${entry.label} ${entry.desc}` : 'No witness in demo data.';
+  const meta = document.getElementById('dlg-meta');
+  meta.textContent = entry ? `Locator: ${entry.locator} · mechanism: ${entry.mech} · #cell-${key}-${col}-${code}` : '';
+  if (entry && entry.url) {
+    const a = document.createElement('a');
+    a.href = entry.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' · Open primary source';
+    meta.appendChild(a);
+  }
+  history.replaceState(null, '', `#cell-${key}-${col}-${code}`);
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+}
+DEMO.reports.forEach(r => {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th');
+  th.scope = 'row'; th.textContent = r.name; th.style.fontWeight = '600'; th.style.textTransform = 'none'; th.style.letterSpacing = '0'; th.style.fontSize = '14px'; th.style.color = 'var(--ink)';
+  tr.appendChild(th);
+  DEMO.columns.forEach(col => {
+    const td = document.createElement('td');
+    const items = r.cells[col] || [];
+    if (!items.length) { td.textContent = '–'; td.style.color = 'var(--muted)'; }
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = it.code;
+      b.setAttribute('aria-label', `${r.name}, ${col}, ${it.code}: show witness`);
+      b.addEventListener('click', () => openCell(r.key, col, it.code));
+      td.appendChild(b);
+    });
+    tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+});
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('close')) dlg.close(); });
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = document.querySelector(btn.dataset.copy).innerText.replace(/^Copy\s*/, '');
+    try { await navigator.clipboard.writeText(text.trim()); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1400); } catch(e) { btn.textContent = 'Select & copy'; }
+  });
+});
+// Deep link support: #cell-<key>-<col>-<CODE>
+(function(){
+  const m = location.hash.match(/^#cell-(.+)-([A-Za-z0-9_]+)-([A-Z])$/);
+  if (m && byKey[m[1]]) setTimeout(() => openCell(m[1], m[2], m[3]), 60);
+})();
+</script>
+</body>
+</html>

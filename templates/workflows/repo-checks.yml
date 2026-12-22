@@ -1,0 +1,49 @@
+name: Repo checks
+
+on:
+  pull_request:
+    paths: ['README.md', 'site/**', 'scripts/**', 'docs/**', '.github/workflows/repo-checks.yml']
+  push:
+    branches: [main]
+    paths: ['README.md', 'site/**', 'scripts/**', 'docs/**']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generated README blocks are in sync (if configured)
+        run: |
+          if [ -f scripts/generate_readme.py ] && [ -f site/data/blocks.json ]; then
+            python3 scripts/generate_readme.py README.md site/data/blocks.json --check
+          else
+            echo "skip: no scripts/generate_readme.py + site/data/blocks.json"
+          fi
+
+      - name: Evidence matrix is in sync with manuscript (if configured)
+        run: |
+          if [ -f scripts/extract_matrix.py ] && [ -f site/data/evidence-matrix.json ]; then
+            SRC=""
+            for cand in paper/main.tex main.tex manuscript/main.tex; do
+              [ -f "$cand" ] && SRC="$cand" && break
+            done
+            if [ -n "$SRC" ]; then
+              python3 scripts/extract_matrix.py "$SRC" --out site/data/evidence-matrix.json --check
+            else
+              echo "skip: manuscript main.tex not found in repo"
+            fi
+          else
+            echo "skip: no extract_matrix.py + evidence-matrix.json"
+          fi
+
+      - name: Repo audit (first screen, links, metadata, placeholders)
+        run: |
+          if [ -f scripts/repo_audit.py ]; then
+            python3 scripts/repo_audit.py . --anonymous
+          else
+            echo "skip: scripts/repo_audit.py not present"
+          fi

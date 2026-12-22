@@ -1,0 +1,32 @@
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES="README.md"
+          [ -f site/index.html ] && FILES="$FILES site/index.html"
+          python3 scripts/check_links.py $FILES --json link-report.json | tee link-report.txt
+      - name: Open / update tracking issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create link-check --color FBCA04 --description "Broken external links" 2>/dev/null || true
+          gh issue create --title "Weekly link check: broken links found" --label link-check \
+            --body "$(printf '```\n%s\n```\n' "$(tail -40 link-report.txt)")" || true
