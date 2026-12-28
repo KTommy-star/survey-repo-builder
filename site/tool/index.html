@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-key="srb-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从一份资料生成 README、证据表和可独立发布的项目主页。文件仅在浏览器内处理。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>论文仓库生成器 · survey-repo-builder</title>
+  <link rel="icon" href="../art/tomphie-icon.png">
+  <link rel="canonical" href="https://ktommy-star.github.io/survey-repo-builder/tool/">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="modulepreload" href="ui.js">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到工具</a>
+  <header><div class="wrap bar">
+    <a href="../" class="brand" title="返回项目主页"><img src="../art/tomphie-icon.png" alt="" width="29" height="29">survey-repo-builder</a>
+    <nav aria-label="项目导航"><a href="../">项目主页</a><a class="home" href="https://ktommy-star.github.io/personal-website-tomphie/notes/#skills">更多工具</a><button type="button" id="theme">自动</button></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div><h1>论文仓库生成器</h1><p>从一份资料生成 README、证据表和可独立发布的项目主页。</p></div>
+      <span class="local"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>文件仅在本机处理</span>
+    </div>
+    <noscript>请在浏览器启用 JavaScript 以使用此工具。</noscript>
+    <div class="workspace">
+      <section class="panel stack paper" id="form">
+        <div class="between">
+          <h2>稿件资料</h2>
+          <div class="row"><button class="mini" id="demo">示例</button><button class="mini" id="reset">新建</button></div>
+        </div>
+        <label id="drop" class="button import">导入 PDF、LaTeX 或项目 JSON<input id="paper" class="sr-only" type="file" accept=".pdf,.tex,.json"></label>
+        <span id="message" class="hint" role="status">也可以直接填写。导入论文后请对照原稿确认提取的内容。</span>
+        <div class="steps row" aria-label="编辑内容">
+          <button data-page="info" aria-pressed="true">基本信息</button>
+          <button data-page="library" aria-pressed="false">证据表</button>
+          <button data-page="pictures" aria-pressed="false">论文原图</button>
+        </div>
+        <div class="stack" id="info">
+          <label>标题<input id="title" maxlength="350" placeholder="论文或综述标题" required></label>
+          <div class="fields">
+            <label>类型<select id="kind"><option>综述</option><option>单篇论文</option><option>长文</option></select></label>
+            <label>年份<input id="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="可选"></label>
+          </div>
+          <label>一句话概述<input id="deck" maxlength="240" placeholder="用原文说明研究问题"></label>
+          <label>摘要<textarea id="abstract" rows="5" maxlength="15000" placeholder="粘贴论文摘要"></textarea></label>
+          <div id="credits" class="stack">
+            <label>作者<input id="authors" maxlength="1200" placeholder="可选，按论文中的顺序"></label>
+            <label>论文地址或 DOI<input id="link" placeholder="https://… 或 10.…" maxlength="1500"></label>
+            <label>项目主页地址<input id="siteURL" placeholder="留空时分享图使用相对路径" maxlength="1500"></label>
+          </div>
+          <label><input type="checkbox" id="anonymous">匿名审阅</label>
+          <p id="privacy" hidden class="hint">排除作者、论文链接、原图和文献外链。标题、正文和表格内容仍需人工检查，避免泄露身份。</p>
+        </div>
+        <div id="library" class="stack" hidden>
+          <label class="button">导入 BibTeX、CSV 或 TSV<input type="file" accept=".bib,.csv,.tsv" class="sr-only" id="refs"></label>
+          <p class="hint">每行一条，可从表格粘贴。用竖线或制表符分隔「年份、标题、分类、网址或 DOI」。只有标题为必填。导入会替换本表。</p>
+          <label>条目<textarea rows="13" maxlength="180000" id="entries" spellcheck="false" placeholder="2025 | 论文标题 | 方法 | https://…"></textarea></label>
+          <button id="clearRefs">清空条目</button>
+        </div>
+        <div id="pictures" class="stack" hidden>
+          <p class="hint">仅使用有权发布的 PNG 或 JPEG。下载包保留原文件字节和元数据。请先检查位置、姓名等信息。</p>
+          <label class="button">添加论文原图<input type="file" accept="image/png,image/jpeg" class="sr-only" id="figure"></label>
+          <div class="stack" id="images"></div>
+        </div>
+      </section>
+      <div class="stack result">
+        <section class="panel stack">
+          <div class="between">
+            <h2>发布预览</h2>
+            <div class="row">
+              <select id="style" aria-label="页面风格"><option value="press">期刊排版</option><option value="ink">靛蓝索引</option><option value="forest">松绿纸页</option></select>
+              <button id="mobile" class="mini" aria-pressed="false">手机宽度</button>
+            </div>
+          </div>
+          <div class="between">
+            <div class="row views"><button data-tab="website" aria-pressed="true">主页</button><button data-tab="readme" aria-pressed="false">README</button><button data-tab="files" aria-pressed="false">文件</button></div>
+            <span id="counts" class="hint"></span>
+          </div>
+          <div id="window">
+            <iframe title="生成的项目主页" sandbox="allow-scripts" id="website" referrerpolicy="no-referrer"></iframe>
+            <textarea id="readme" aria-label="README 源码" spellcheck="false" hidden readonly></textarea>
+            <pre id="files" hidden tabindex="0"></pre>
+          </div>
+          <div id="validation" class="hint" role="status"></div>
+          <div class="between">
+            <button id="saveMd">下载 README</button>
+            <button id="saveZip" class="primary">下载仓库 ZIP ↓</button>
+          </div>
+        </section>
+        <details><summary>如何部署和继续编辑？</summary>
+        <p class="hint">解压后可直接打开 index.html。将内容放入仓库根目录，GitHub Pages 发布源选该分支根目录即可。下次可导入 data/project.json 继续编辑，原图需重新选择。匿名模式还应检查提交记录、仓库名与发布账号。</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/KTommy-star/survey-repo-builder">GitHub 源码 ↗</a>
+    <a href="vendor/licenses.txt" target="_blank" rel="noopener">组件许可</a>
+    <span>Tomphie</span>
+  </footer>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
