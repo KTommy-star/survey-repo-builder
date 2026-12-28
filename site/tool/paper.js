@@ -1,3 +1,4 @@
+import { extractSummary, joinLines } from './excerpt.js'
 import { getDocument, GlobalWorkerOptions } from './vendor/pdf.min.mjs'
 
 const vendor = new URL('./vendor/', import.meta.url).href
@@ -33,7 +34,7 @@ export async function readPaper(file) {
   try {
     const pages = []
     let title = ''
-    for (let n = 1; n <= Math.min(pdf.numPages, 12); n++) {
+    for (let n = 1; n <= Math.min(pdf.numPages, 3); n++) {
       const page = await pdf.getPage(n)
       const content = await page.getTextContent()
       let line = '',
@@ -60,16 +61,14 @@ export async function readPaper(file) {
           .join(' ')
           .slice(0, 300)
       }
-      pages.push(rows.map((r) => r.text).join('\n'))
+      pages.push(rows)
       page.cleanup()
+      const excerpt = extractSummary(rows)
+      if (excerpt) return { title, ...excerpt, page: n }
     }
-    const text = pages.join('\n\n').replace(/(\p{Ll})-\n(?=\p{Ll})/gu, '$1')
+    const text = pages.map((rows) => joinLines(rows.map((row) => row.text))).join('\n\n')
     if (text.trim().length < 15) throw Error('PDF 没有足够的文字层，请粘贴摘要或改用 LaTeX。')
-    const abstract =
-      pages[0].match(
-        /(?:\babstract\b|摘\s*要)[\s:：.—–-]*([\s\S]{20,5000}?)(?=\n\s*(?:[I1][. ]+)?(?:introduct|key ?words?|index terms?|引言|关键词|绪论)|$)/i,
-      )?.[1] || ''
-    return { title, abstract: abstract.replace(/\s+/g, ' ').trim(), text }
+    return { title, abstract: '', text }
   } finally {
     await pdf.loadingTask.destroy()
   }

@@ -189,7 +189,7 @@ fileInput(
       let data
       if (ext === 'pdf') {
         const paper = await (await import('./paper.js')).readPaper(file)
-        data = { title: paper.title, abstract: paper.abstract }
+        data = paper
       } else {
         if (file.size > 2e6) throw Error('文本文件请控制在 2 MB 内。')
         const text = await file.text()
@@ -207,7 +207,10 @@ fileInput(
       $('message').textContent =
         ext === 'json'
           ? '项目已载入。原图如有需要请重新选择。'
-          : '已提取可识别的标题与摘要，请逐项核实并补齐缺失内容。'
+          : !data.abstract
+            ? '未能定位摘要，请粘贴原文，或填写一句话概述。'
+            : (data.page ? '第 ' + data.page + ' 页 · ' + data.section + '。' : '') +
+              (data.checkEnd ? '摘要结尾可能不完整，请对照下页补齐。' : '请核对标题和摘要，补齐缺失内容。')
     } catch (e) {
       if (epoch === version) $('message').textContent = e.message
     }
